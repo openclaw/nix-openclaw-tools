@@ -3,20 +3,20 @@
 let
   sources = {
     "aarch64-darwin" = {
-      url = "https://github.com/openclaw/goplaces/releases/download/v0.5.0/goplaces_0.5.0_darwin_arm64.tar.gz";
-      hash = "sha256-nDm31i2PxTptF4o56fxT02hPBDJpljCLaLObqHQipOc=";
+      url = "https://github.com/openclaw/goplaces/releases/download/v0.5.1/goplaces_0.5.1_darwin_arm64.tar.gz";
+      hash = "sha256-PPFhxGSdSnX0tv7UsRSzm00OPAAUNa1jcGcktCupqzc=";
     };
     "x86_64-darwin" = {
-      url = "https://github.com/openclaw/goplaces/releases/download/v0.5.0/goplaces_0.5.0_darwin_amd64.tar.gz";
-      hash = "sha256-lwNMU4g+wCLexT7/HmlABzsoT80mJNswu0IJ6W8TWu8=";
+      url = "https://github.com/openclaw/goplaces/releases/download/v0.5.1/goplaces_0.5.1_darwin_amd64.tar.gz";
+      hash = "sha256-evnVjxp/JtmRDtdHHMKzdS45D+nyaL5cqcPqkDqrsP0=";
     };
     "x86_64-linux" = {
-      url = "https://github.com/openclaw/goplaces/releases/download/v0.5.0/goplaces_0.5.0_linux_amd64.tar.gz";
-      hash = "sha256-Qt02ACHAwnPxgPrbvzaQquA2x2uHs0F4WC0HGWhjwqI=";
+      url = "https://github.com/openclaw/goplaces/releases/download/v0.5.1/goplaces_0.5.1_linux_amd64.tar.gz";
+      hash = "sha256-rTP3RO2jtOuOBxGz8tUStJrD1p5f5MxQn80eG2OYu8M=";
     };
     "aarch64-linux" = {
-      url = "https://github.com/openclaw/goplaces/releases/download/v0.5.0/goplaces_0.5.0_linux_arm64.tar.gz";
-      hash = "sha256-Ey5R5c1iQb/VGVZ+Hcs3bf+z3oMoinNolKSPoZh6TWo=";
+      url = "https://github.com/openclaw/goplaces/releases/download/v0.5.1/goplaces_0.5.1_linux_arm64.tar.gz";
+      hash = "sha256-h4W3IlKRxtBA8SfB/j44I5cPpxqgImDWEXTZjVEm5IQ=";
     };
   };
 
@@ -31,7 +31,7 @@ let
 in
 stdenv.mkDerivation {
   pname = "goplaces";
-  version = "0.5.0";
+  version = "0.5.1";
 
   src = fetchurl sources.${stdenv.hostPlatform.system};
 
