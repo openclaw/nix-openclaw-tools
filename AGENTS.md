@@ -28,4 +28,5 @@ This repo packages OpenClaw-adjacent CLI tools and plugin metadata. It is part o
 
 - Trunk-based development on `main`.
 - Keep commits small and logical.
+- **MUST:** Keep **Allow edits from maintainers** enabled for PRs so maintainers can help update the branch when needed.
 - Run targeted package checks before committing; use CI/Garnix for expensive cross-platform proof.
