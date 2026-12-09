@@ -14,22 +14,22 @@
 
 let
   pname = "summarize";
-  version = "0.28.0";
+  version = "0.29.0";
   binSources = {
     "aarch64-darwin" = {
-      url = "https://github.com/steipete/summarize/releases/download/v0.28.0/summarize-macos-arm64-v0.28.0.tar.gz";
-      hash = "sha256-4yuqSBxml5f3wCWSVFmR6HYXgjfKEDJOyyrS7rVK1S4=";
+      url = "https://github.com/steipete/summarize/releases/download/v0.29.0/summarize-macos-arm64-v0.29.0.tar.gz";
+      hash = "sha256-k8X2nv+Bgc6bQxbLCcY2A+6GkEu5vkLajmYVbGYWgfA=";
     };
   };
 
   src = fetchurl {
     url = "https://github.com/steipete/summarize/archive/refs/tags/v${version}.tar.gz";
-    hash = "sha256-jiCgnZQ0S7BABsXvObZUuzcCMfk9O7XpqrB7nwzHMYg=";
+    hash = "sha256-iAGfpkgOz8KPK64bmeWAZS1+wcgU8upaUhS0S57PFp4=";
   };
 
   pnpmDeps = fetchPnpmDeps {
     inherit pname version src pnpm;
-    hash = "sha256-hI0lI5NL1qhP77iAg5UKtV2VlRpNab4suvW0fBRmqnk=";
+    hash = "sha256-DNIkiTOF2SEa3IUcYE4ElqWGhtnbNYzXlvyxVGOdaEY=";
     fetcherVersion = 4;
   };
 
