@@ -3,14 +3,14 @@
 let
   sources = {
     "aarch64-darwin" = {
-      url = "https://github.com/openclaw/imsg/releases/download/v0.21.2/imsg-macos.zip";
-      hash = "sha256-TMscQ+iaTsExqX1eZ447iD7ZsWO5r4mjDnRbeahvx3M=";
+      url = "https://github.com/openclaw/imsg/releases/download/v0.22.0/imsg-macos.zip";
+      hash = "sha256-Rd04KQqVbiCMtaQDH8oXLFUCl6KdlwQXngDyJjpSEbs=";
     };
   };
 in
 stdenv.mkDerivation {
   pname = "imsg";
-  version = "0.21.2";
+  version = "0.22.0";
 
   src = fetchurl sources.${stdenv.hostPlatform.system};
 
