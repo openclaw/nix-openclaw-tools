@@ -12,7 +12,7 @@ import (
 
 var PrefetchTimeout = 10 * time.Minute
 
-var SummarizeTimeout = 45 * time.Minute
+var BuildTimeout = 45 * time.Minute
 
 type PrefetchResult struct {
 	Hash string `json:"hash"`
@@ -48,17 +48,13 @@ func PrefetchGitHub(owner, repo, rev string) (string, error) {
 	return prefetchHash(archive, true)
 }
 
-func NixBuildSummarize() (string, error) {
-	return NixBuildSummarizeSystem("")
-}
-
-func NixBuildSummarizeSystem(system string) (string, error) {
-	args := []string{"build", ".#summarize", "--no-link"}
+func NixBuildPackage(attr, system string) (string, error) {
+	args := []string{"build", ".#" + attr, "--no-link"}
 	if system != "" {
 		args = append(args, "--system", system)
 	}
 	var out bytes.Buffer
-	err := RunCommand("", SummarizeTimeout, &out, &out, "nix", args...)
+	err := RunCommand("", BuildTimeout, &out, &out, "nix", args...)
 	return out.String(), err
 }
 

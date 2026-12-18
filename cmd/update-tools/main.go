@@ -32,9 +32,9 @@ func runUpdates(updates []toolUpdate) error {
 
 func main() {
 	flag.DurationVar(&internal.PrefetchTimeout, "prefetch-timeout", 10*time.Minute, "deadline per Nix prefetch (0 disables)")
-	flag.DurationVar(&internal.SummarizeTimeout, "build-timeout", 45*time.Minute, "deadline per summarize build (0 disables)")
+	flag.DurationVar(&internal.BuildTimeout, "build-timeout", 45*time.Minute, "deadline per package build (0 disables)")
 	flag.Parse()
-	if internal.PrefetchTimeout < 0 || internal.SummarizeTimeout < 0 {
+	if internal.PrefetchTimeout < 0 || internal.BuildTimeout < 0 {
 		log.Fatal("timeouts must not be negative")
 	}
 	repoRoot, err := os.Getwd()
@@ -43,6 +43,7 @@ func main() {
 	}
 
 	updates := []toolUpdate{
+		{"agentrinse", func() error { return updateAgentRinse(repoRoot) }},
 		{"summarize", func() error { return updateSummarize(repoRoot) }},
 		{"qmd", func() error { return updateQMD(repoRoot) }},
 	}
