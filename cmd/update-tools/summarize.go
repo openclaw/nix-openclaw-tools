@@ -55,14 +55,14 @@ func updateSummarize(repoRoot string) error {
 		}
 
 		log.Printf("[update-tools] summarize: deriving pnpm hash")
-		logText, buildErr := internal.NixBuildSummarize()
+		logText, buildErr := internal.NixBuildPackage("summarize", "")
 		if errors.Is(buildErr, context.Canceled) || errors.Is(buildErr, context.DeadlineExceeded) {
 			return fmt.Errorf("summarize build interrupted: %w", buildErr)
 		}
 		pnpmHash := internal.ExtractGotHash(logText)
 		if pnpmHash == "" && runtime.GOOS == "darwin" {
 			log.Printf("[update-tools] summarize: no pnpm hash on darwin, trying x86_64-linux")
-			logText, buildErr = internal.NixBuildSummarizeSystem("x86_64-linux")
+			logText, buildErr = internal.NixBuildPackage("summarize", "x86_64-linux")
 			if errors.Is(buildErr, context.Canceled) || errors.Is(buildErr, context.DeadlineExceeded) {
 				return fmt.Errorf("summarize build interrupted: %w", buildErr)
 			}

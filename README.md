@@ -34,6 +34,7 @@ Homebrew configuration, not in these pure Nix package/module definitions.
 | Tool | What it does |
 |------|--------------|
 | [**summarize**](https://github.com/steipete/summarize) | Link → clean text → summary |
+| [**agentrinse**](https://github.com/vincentkoc/agentrinse) | Inventory agent storage and review cleanup plans |
 | [**discrawl**](https://github.com/openclaw/discrawl) | Mirror Discord into SQLite and search history locally |
 | [**wacrawl**](https://github.com/steipete/wacrawl) | Read-only local archive and search for WhatsApp Desktop data |
 | [**wacli**](https://github.com/openclaw/wacli) | WhatsApp linked-device client for live sync, search, and sending |
