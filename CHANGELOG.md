@@ -4,6 +4,8 @@
 
 **Highlights:** Restore automatic tool updates and refresh the packaged releases.
 
+- Restore Discrawl skill updates from openclaw/discrawl and give Nix more time to recover from transient download failures within the existing deadline.
+- Refresh nixpkgs across all fourteen plugins and use Go 1.27.5 for maintenance, CI and CodeQL, retaining the Go 1.22 module minimum.
 - Package AgentRinse and its release-matched storage audit skill on Apple Silicon and x86_64/aarch64 Linux.
 - Publish automated tool and skill updates through pull requests, requiring exact-head CI before squash merge and retaining CI after publication.
 - Check out current main when queued maintenance jobs start, avoiding stale updates and rejected pushes after an earlier job publishes changes.

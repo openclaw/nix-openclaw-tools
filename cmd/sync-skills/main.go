@@ -24,7 +24,6 @@ type Mapping struct {
 
 var skillMappings = []Mapping{
 	{"summarize", "skills/summarize"},
-	{"discrawl", ".agents/skills/discrawl"},
 	{"wacli", "extensions/whatsapp/skills/wacli"},
 	{"gogcli", "skills/gog"},
 	{"goplaces", "skills/goplaces"},
@@ -42,6 +41,7 @@ type skillSource struct {
 
 var skillSources = []skillSource{
 	{Repo: "openclaw/openclaw", Mappings: skillMappings},
+	{Repo: "openclaw/discrawl", Mappings: []Mapping{{"discrawl", ".agents/skills/discrawl"}}},
 	{Repo: "openclaw/wacrawl", Mappings: []Mapping{{"wacrawl", ".agents/skills/wacrawl"}}},
 }
 
