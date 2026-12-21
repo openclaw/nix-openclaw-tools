@@ -81,18 +81,14 @@ func TestSyncFromCopiesAvailableSkillsAndReportsMissing(t *testing.T) {
 	}
 }
 
-func TestDiscrawlMappingUsesCurrentUpstreamPath(t *testing.T) {
-	mapping, ok := mappingByTool("discrawl")
-	if !ok || mapping.Up != ".agents/skills/discrawl" {
-		t.Fatalf("discrawl mapping = %#v", mapping)
-	}
-}
-
 func TestSyncCurrentArchiveSkillsAndRepeat(t *testing.T) {
 	dest := t.TempDir()
 	for _, source := range skillSources {
 		src := t.TempDir()
 		for _, mapping := range source.Mappings {
+			if mapping.Tool == "discrawl" && (source.Repo != "openclaw/discrawl" || mapping.Up != ".agents/skills/discrawl") {
+				t.Fatalf("unexpected discrawl source %s/%s", source.Repo, mapping.Up)
+			}
 			writeSkill(t, src, filepath.Join(mapping.Up, "SKILL.md"), source.Repo+":"+mapping.Tool)
 		}
 		updated, err := syncFrom(src, dest, source.Mappings)
@@ -104,7 +100,7 @@ func TestSyncCurrentArchiveSkillsAndRepeat(t *testing.T) {
 			t.Fatalf("repeat sync: updated=%t, err=%v", updated, err)
 		}
 	}
-	for tool, want := range map[string]string{"discrawl": "openclaw/openclaw:discrawl", "wacrawl": "openclaw/wacrawl:wacrawl", "wacli": "openclaw/openclaw:wacli"} {
+	for tool, want := range map[string]string{"discrawl": "openclaw/discrawl:discrawl", "wacrawl": "openclaw/wacrawl:wacrawl", "wacli": "openclaw/openclaw:wacli"} {
 		if got := readSkill(t, dest, "tools/"+tool+"/skills/"+tool+"/SKILL.md"); got != want {
 			t.Fatalf("%s = %q, want %q", tool, got, want)
 		}

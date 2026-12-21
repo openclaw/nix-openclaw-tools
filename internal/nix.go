@@ -25,7 +25,7 @@ func PrefetchHash(url string) (string, error) {
 func prefetchHash(url string, unpack bool) (string, error) {
 	var stdout bytes.Buffer
 	var stderr bytes.Buffer
-	args := []string{"store", "prefetch-file", "--json"}
+	args := []string{"store", "prefetch-file", "--json", "--option", "download-attempts", "8"}
 	if unpack {
 		args = append(args, "--unpack")
 	}

@@ -17,7 +17,7 @@ import (
 func TestPrefetchGitHubUsesNativeArchivePrefetch(t *testing.T) {
 	dir := t.TempDir()
 	script := `#!/bin/sh
-if [ "$*" != "store prefetch-file --json --unpack https://github.com/tobi/qmd/archive/v2.9.0.tar.gz" ]; then
+if [ "$*" != "store prefetch-file --json --option download-attempts 8 --unpack https://github.com/tobi/qmd/archive/v2.9.0.tar.gz" ]; then
   echo "unexpected prefetch command: $*" >&2
   exit 1
 fi

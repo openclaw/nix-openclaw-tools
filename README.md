@@ -109,7 +109,11 @@ your downstream module.
 
 ## Skills syncing
 
-Ten skills track [openclaw/openclaw](https://github.com/openclaw/openclaw) main. The wacrawl skill tracks [openclaw/wacrawl](https://github.com/openclaw/wacrawl) main. QMD and poltergeist skills are maintained in this repository.
+Nine skills track [openclaw/openclaw](https://github.com/openclaw/openclaw) main.
+Discrawl and wacrawl track their own upstream repositories,
+[openclaw/discrawl](https://github.com/openclaw/discrawl) and
+[openclaw/wacrawl](https://github.com/openclaw/wacrawl). AgentRinse ships its
+skill with the release. QMD and poltergeist skills are maintained here.
 
 ```bash
 go run ./cmd/sync-skills
@@ -146,6 +150,9 @@ are ready. A failed update leaves that package unchanged; other tools still get
 checked. Automation publishes the successful updates while keeping the run red
 for any failures. Interrupting the command stops further updates.
 
+Nix prefetch allows up to eight download attempts for transient network failures
+within the same prefetch deadline.
+
 GitHub requests time out after 30 seconds waiting for response headers. Once a
 response starts, slow bodies can finish without a whole-request deadline.
 
@@ -165,8 +172,7 @@ check pull embedding/reranking models; model prewarming belongs in nix-openclaw.
 Automation opens or updates a dedicated pull request when versions or skills
 change. The two maintenance workflows share a concurrency group and each checks
 out current `main` when it starts so queued runs include preceding updates.
-They use Go
-1.27.4; CI and CodeQL use the same patched toolchain. The module retains its Go 1.22 minimum.
+Maintenance, CI and CodeQL use Go 1.27.5. The module retains its Go 1.22 minimum.
 
 Maintenance uses `GITHUB_TOKEN`, so both workflows explicitly dispatch CI on the
 pull request branch and require success on that exact head before a normal squash
@@ -178,7 +184,7 @@ the maintenance run continues to report that generator failure.
 
 All plugin flakes follow the root nixpkgs input. After updating the root lock,
 refresh the plugin locks with `nix flake update --flake ./tools/<tool>` for each
-tool. CI validates all thirteen committed plugin locks without updating them.
+tool. CI validates all fourteen committed plugin locks without updating them.
 
 ## License
 
