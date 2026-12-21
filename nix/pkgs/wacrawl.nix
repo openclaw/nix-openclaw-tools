@@ -3,22 +3,22 @@
 let
   sources = {
     "aarch64-darwin" = {
-      url = "https://github.com/openclaw/wacrawl/releases/download/v0.5.3/wacrawl_0.5.3_darwin_arm64.tar.gz";
-      hash = "sha256-vdP1JI6BbpLp69fA7zZC/whGudPh/uhp5ddtr5lMMZc=";
+      url = "https://github.com/openclaw/wacrawl/releases/download/v0.5.4/wacrawl_0.5.4_darwin_arm64.tar.gz";
+      hash = "sha256-I00zOwSNes702F9FpvrXvg5PWYlQkJhEQxQynzvt7Js=";
     };
     "x86_64-linux" = {
-      url = "https://github.com/openclaw/wacrawl/releases/download/v0.5.3/wacrawl_0.5.3_linux_amd64.tar.gz";
-      hash = "sha256-aX37+OLkMDwORQpdxo7XVQ2pLat0bS79uwx7EgHd+8g=";
+      url = "https://github.com/openclaw/wacrawl/releases/download/v0.5.4/wacrawl_0.5.4_linux_amd64.tar.gz";
+      hash = "sha256-2YlXxa15ZV2AXMzBkIQV8hOQ+2rc6t4GsRQ300R7T7Q=";
     };
     "aarch64-linux" = {
-      url = "https://github.com/openclaw/wacrawl/releases/download/v0.5.3/wacrawl_0.5.3_linux_arm64.tar.gz";
-      hash = "sha256-0A2RoP0bD6wuEGG22mX3trZV28irVCEK2D/vJLYzD64=";
+      url = "https://github.com/openclaw/wacrawl/releases/download/v0.5.4/wacrawl_0.5.4_linux_arm64.tar.gz";
+      hash = "sha256-n3ttO+drZLu1faBGCBS4buGB6P4QFauMitDNplg0pro=";
     };
   };
 in
 stdenv.mkDerivation {
   pname = "wacrawl";
-  version = "0.5.3";
+  version = "0.5.4";
 
   src = fetchurl sources.${stdenv.hostPlatform.system};
 
