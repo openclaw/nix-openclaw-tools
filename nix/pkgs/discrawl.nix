@@ -3,22 +3,22 @@
 let
   sources = {
     "aarch64-darwin" = {
-      url = "https://github.com/openclaw/discrawl/releases/download/v0.23.0/discrawl_0.23.0_darwin_arm64.tar.gz";
-      hash = "sha256-uoKCaCrMApVU9COwppHKaQUwEOWOHnoMP3jyhLLomUA=";
+      url = "https://github.com/openclaw/discrawl/releases/download/v0.24.0/discrawl_0.24.0_darwin_arm64.tar.gz";
+      hash = "sha256-B3xi6670NEm0MUHh9LW3FTjrehZIVzpMtvZVYuiT/qQ=";
     };
     "x86_64-linux" = {
-      url = "https://github.com/openclaw/discrawl/releases/download/v0.23.0/discrawl_0.23.0_linux_amd64.tar.gz";
-      hash = "sha256-0AYIAoFq4H1X3nbR6dgkbuQFC3cBv9X2htRDCj/bwSk=";
+      url = "https://github.com/openclaw/discrawl/releases/download/v0.24.0/discrawl_0.24.0_linux_amd64.tar.gz";
+      hash = "sha256-ASpMMf2COOvr3GHOMi6o6LKdY7D6FfvX9Om9Yq4jmOs=";
     };
     "aarch64-linux" = {
-      url = "https://github.com/openclaw/discrawl/releases/download/v0.23.0/discrawl_0.23.0_linux_arm64.tar.gz";
-      hash = "sha256-nA7LeqWjUOn3TJhKKG3Jy6JOOWkMZy1mYbjt4O5EnWg=";
+      url = "https://github.com/openclaw/discrawl/releases/download/v0.24.0/discrawl_0.24.0_linux_arm64.tar.gz";
+      hash = "sha256-5HQcywpPBcREiBqaRPbidrKAox4Qi7e3Bp88Gqwh2F8=";
     };
   };
 in
 stdenv.mkDerivation {
   pname = "discrawl";
-  version = "0.23.0";
+  version = "0.24.0";
 
   src = fetchurl sources.${stdenv.hostPlatform.system};
 
