@@ -141,3 +141,43 @@ esac
 		})
 	}
 }
+
+func TestPublicationArgumentsBeforeGitHub(t *testing.T) {
+	dir := t.TempDir()
+	const script = "../scripts/publish-updates.sh"
+	marker := filepath.Join(dir, "calls")
+	if err := os.WriteFile(filepath.Join(dir, "gh"), []byte("#!/bin/sh\necho called > \"$MARKER\"\nexit 1\n"), 0755); err != nil {
+		t.Fatal(err)
+	}
+	run := func(repo string, args ...string) (string, error) {
+		cmd := exec.Command("bash", append([]string{script}, args...)...)
+		cmd.Env = []string{"PATH=" + dir + string(os.PathListSeparator) + os.Getenv("PATH"), "GITHUB_REPOSITORY=" + repo, "MARKER=" + marker}
+		out, err := cmd.CombinedOutput()
+		return string(out), err
+	}
+	for _, args := range [][]string{{"--help"}, {"prepare", "--help"}} {
+		if out, err := run("", args...); err != nil || !strings.Contains(out, "Usage:") {
+			t.Errorf("%v: %v %s", args, err, out)
+		}
+	}
+	for _, args := range [][]string{{"prepare", "base"}, {"1", "head", "base", "branch", "first", "second"}} {
+		for i := range args {
+			if args[i] == "prepare" {
+				continue
+			}
+			for _, v := range []string{"", " \t "} {
+				bad := append([]string{}, args...)
+				bad[i] = v
+				if out, err := run("example/test", bad...); err == nil || !strings.Contains(out, "required") {
+					t.Errorf("%q: %v %s", bad, err, out)
+				}
+			}
+		}
+		if _, err := run(" ", args...); err == nil {
+			t.Fatal("blank repository accepted")
+		}
+	}
+	if _, err := os.Stat(marker); !os.IsNotExist(err) {
+		t.Fatal("GitHub called before argument validation")
+	}
+}

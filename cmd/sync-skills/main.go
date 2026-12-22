@@ -155,7 +155,7 @@ func syncSkills(repoRoot string) error {
 
 func main() {
 	flag.DurationVar(&runTimeout, "git-timeout", 5*time.Minute, "deadline per Git command (0 disables)")
-	flag.Parse()
+	internal.ParseMaintenanceFlags()
 	if runTimeout < 0 {
 		log.Fatal("git-timeout must not be negative")
 	}

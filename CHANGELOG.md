@@ -4,6 +4,8 @@
 
 **Highlights:** Restore automatic tool updates and refresh the packaged releases.
 
+- Defer AgentRinse when its GitHub release precedes the npm tarball by less than 30 minutes, and restore the previous package on build interruption.
+- Reject blank publication targets before GitHub calls and add offline help and version reporting for maintenance commands.
 - Wait seven days before Dependabot proposes routine GitHub Actions updates.
 - Restore Discrawl skill updates from openclaw/discrawl and give Nix more time to recover from transient download failures within the existing deadline.
 - Refresh nixpkgs across all fourteen plugins and use Go 1.27.5 for maintenance, CI and CodeQL, retaining the Go 1.22 module minimum.

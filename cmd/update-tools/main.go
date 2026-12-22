@@ -33,7 +33,7 @@ func runUpdates(updates []toolUpdate) error {
 func main() {
 	flag.DurationVar(&internal.PrefetchTimeout, "prefetch-timeout", 10*time.Minute, "deadline per Nix prefetch (0 disables)")
 	flag.DurationVar(&internal.BuildTimeout, "build-timeout", 45*time.Minute, "deadline per package build (0 disables)")
-	flag.Parse()
+	internal.ParseMaintenanceFlags()
 	if internal.PrefetchTimeout < 0 || internal.BuildTimeout < 0 {
 		log.Fatal("timeouts must not be negative")
 	}
