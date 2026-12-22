@@ -1,7 +1,21 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-repo=${GITHUB_REPOSITORY:?}
+if [[ ${1:-} == --help || ${1:-} == -h || ( ${1:-} == prepare && ( ${2:-} == --help || ${2:-} == -h ) ) ]]; then
+  echo "Usage: publish-updates.sh prepare BASE"
+  echo "       publish-updates.sh PR HEAD BASE BRANCH PATH..."
+  exit 0
+fi
+
+require_value() {
+  if [[ $2 != *[![:space:]]* ]]; then
+    echo "$1 required" >&2
+    exit 2
+  fi
+}
+
+repo=${GITHUB_REPOSITORY:-}
+require_value GITHUB_REPOSITORY "$repo"
 
 require_base() {
   if [[ $(gh api "repos/$repo/git/ref/heads/main" --jq .object.sha) != "$1" ]]; then
@@ -11,16 +25,24 @@ require_base() {
 }
 
 if [[ ${1:-} == prepare ]]; then
-  require_base "${2:?source base required}"
+  require_value "source base" "${2:-}"
+  require_base "$2"
   exit 0
 fi
 
-pr=${1:?pull request required}
-head=${2:?pull request head required}
-base=${3:?source base required}
-branch=${4:?pull request branch required}
+pr=${1:-}
+head=${2:-}
+base=${3:-}
+branch=${4:-}
+require_value "pull request" "$pr"
+require_value "pull request head" "$head"
+require_value "source base" "$base"
+require_value "pull request branch" "$branch"
 shift 4
-(( $# > 0 )) || { echo "owned paths required" >&2; exit 1; }
+(( $# > 0 )) || { echo "owned paths required" >&2; exit 2; }
+for path in "$@"; do
+  require_value "owned path" "$path"
+done
 trap 'echo "Publication incomplete; inspect https://github.com/$repo/pull/$pr" >&2' ERR
 
 # GITHUB_TOKEN PR events await human approval. Dispatch the same CI explicitly,

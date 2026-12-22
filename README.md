@@ -140,10 +140,16 @@ and prefixed variants of the expected archives.
 QMD source hashes use Nix's built-in archive prefetch, with the same unpacked
 source hash as `fetchFromGitHub`. No separate `nix-prefetch-github` helper is needed.
 
-Peekaboo currently uses 4.5.0 to preserve macOS 15 support. Its 4.6.0 release
+AgentRinse needs the npm tarball and the matching GitHub source tag. During
+the first 30 minutes after a GitHub release, an HTTP 404 for the exact npm
+tarball leaves the current package in place and logs a retry for the next
+scheduled run. After that window the normal Nix prefetch reports missing
+artifacts as failures. An interrupted build restores the previous package.
+
+The updater skips Peekaboo 4.6.0 to preserve macOS 15 support. That release
 binary imports `swift_initBorrow` from a newer system Swift runtime and fails
-before startup on macOS 15. The updater skips that exact release with a logged
-reason; later releases remain eligible for updates and the macOS runtime check.
+before startup on macOS 15. Later releases remain eligible for updates and
+the macOS runtime check.
 
 Each package update is committed only after all of its source fields and hashes
 are ready. A failed update leaves that package unchanged; other tools still get
@@ -192,7 +198,15 @@ Tools are packaged as-is from upstream. See individual tool repos for their lice
 
 Nix packaging: MIT
 
-## Maintenance deadlines
+## Maintenance commands
+
+Both maintenance commands accept `--help` and `--version` without fetching
+anything. They take no positional arguments. Run
+`bash scripts/publish-updates.sh --help` for the automation helper’s arguments.
+It rejects missing or whitespace-only repository, revision, branch and path
+values before contacting GitHub.
+
+### Maintenance deadlines
 
 `sync-skills --git-timeout=5m` bounds each Git command.
 `update-tools --prefetch-timeout=10m --build-timeout=45m` bounds each Nix

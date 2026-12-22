@@ -1,10 +1,15 @@
 package main
 
 import (
+	"context"
+	"errors"
 	"fmt"
+	"log"
+	"net/http"
 	"path/filepath"
 	"regexp"
 	"strings"
+	"time"
 
 	"github.com/openclaw/nix-openclaw-tools/internal"
 )
@@ -20,11 +25,16 @@ func updateAgentRinse(repoRoot string) error {
 		if len(current) == 2 && current[1] == version {
 			return nil
 		}
+		tarball := fmt.Sprintf("https://registry.npmjs.org/agentrinse/-/agentrinse-%s.tgz", version)
+		if awaitingAgentRinse(tarball, rel.PublishedAt) {
+			log.Printf("[update-tools] agentrinse %s: npm tarball not published yet, retrying next run", version)
+			return nil
+		}
 		if err := e.replace(versionPattern, fmt.Sprintf(`version = "%s";`, version)); err != nil {
 			return err
 		}
 		for _, input := range []struct{ block, url string }{
-			{"release", fmt.Sprintf("https://registry.npmjs.org/agentrinse/-/agentrinse-%s.tgz", version)},
+			{"release", tarball},
 			{"src", fmt.Sprintf("https://github.com/vincentkoc/agentrinse/archive/refs/tags/v%s.tar.gz", version)},
 		} {
 			hash, err := internal.PrefetchHash(input.url)
@@ -45,10 +55,27 @@ func updateAgentRinse(repoRoot string) error {
 			return err
 		}
 		logText, buildErr := internal.NixBuildPackage("agentrinse", "")
+		if errors.Is(buildErr, context.Canceled) || errors.Is(buildErr, context.DeadlineExceeded) {
+			return fmt.Errorf("agentrinse build interrupted: %w", buildErr)
+		}
 		hash := internal.ExtractGotHash(logText)
 		if hash == "" {
 			return fmt.Errorf("agentrinse pnpm hash not found (build err: %v)\n%s", buildErr, logText)
 		}
 		return e.replaceInBlock(deps, hashPattern, fmt.Sprintf(`hash = "%s";`, hash))
 	})
+}
+
+func awaitingAgentRinse(tarball string, publishedAt time.Time) bool {
+	if age := time.Since(publishedAt); age < 0 || age >= 30*time.Minute {
+		return false
+	}
+	client := *internal.HTTPClient
+	client.CheckRedirect = func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }
+	resp, err := client.Head(tarball)
+	if err != nil {
+		return false
+	}
+	defer resp.Body.Close()
+	return resp.StatusCode == http.StatusNotFound
 }
