@@ -3,22 +3,22 @@
 let
   sources = {
     "aarch64-darwin" = {
-      url = "https://github.com/steipete/sonoscli/releases/download/v0.4.3/sonoscli_0.4.3_darwin_arm64.tar.gz";
-      hash = "sha256-dNJa0u2D/ZnltuwuKjZ4sC16fS4GJsmrCp4PXYUYAfY=";
+      url = "https://github.com/steipete/sonoscli/releases/download/v0.4.4/sonoscli_0.4.4_darwin_arm64.tar.gz";
+      hash = "sha256-ddsiQdIumbwn0DZBXfKTritlwOJFF7o2gAviDuAe6sw=";
     };
     "x86_64-linux" = {
-      url = "https://github.com/steipete/sonoscli/releases/download/v0.4.3/sonoscli_0.4.3_linux_amd64.tar.gz";
-      hash = "sha256-GxzlwrkdQYsn1XCymxmDomzK3vNs3w0BgaBpS8O9FJw=";
+      url = "https://github.com/steipete/sonoscli/releases/download/v0.4.4/sonoscli_0.4.4_linux_amd64.tar.gz";
+      hash = "sha256-8pP7ZOqYSzjuFensyg/M5kog2WHuEcwWIqhWu128MaE=";
     };
     "aarch64-linux" = {
-      url = "https://github.com/steipete/sonoscli/releases/download/v0.4.3/sonoscli_0.4.3_linux_arm64.tar.gz";
-      hash = "sha256-kmv0aBrGswm+UNpWXWvrt4ZYpv3kEnlFaSrTvd2bGQ0=";
+      url = "https://github.com/steipete/sonoscli/releases/download/v0.4.4/sonoscli_0.4.4_linux_arm64.tar.gz";
+      hash = "sha256-3h+XenvLWkD7csnoKjuNrq2z18aB8jfww/ixpI89Jno=";
     };
   };
 in
 stdenv.mkDerivation {
   pname = "sonoscli";
-  version = "0.4.3";
+  version = "0.4.4";
 
   src = fetchurl sources.${stdenv.hostPlatform.system};
 
