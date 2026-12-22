@@ -3,18 +3,18 @@
 let
   sources = {
     "aarch64-darwin" = {
-      url = "https://github.com/steipete/sag/releases/download/v0.6.2/sag_0.6.2_darwin_arm64.tar.gz";
-      hash = "sha256-Y/fMR0kTveGhcgrHeLo1gn5s9JPdUOckiQ70ObF0e58=";
+      url = "https://github.com/steipete/sag/releases/download/v0.7.0/sag_0.7.0_darwin_arm64.tar.gz";
+      hash = "sha256-YMfxAX/90gryHKlhFWwv3DTJie6D0EYADevj14XciF0=";
     };
     "x86_64-linux" = {
-      url = "https://github.com/steipete/sag/releases/download/v0.6.2/sag_0.6.2_linux_amd64.tar.gz";
-      hash = "sha256-yza5X1zU+w0boRwh+J7s7wK2mogiXCZWDkMNMaCCVgs=";
+      url = "https://github.com/steipete/sag/releases/download/v0.7.0/sag_0.7.0_linux_amd64.tar.gz";
+      hash = "sha256-ZntryJep97Tw6OXCQJBIcktadlWyExmGOsshlLdZzP4=";
     };
   };
 in
 stdenv.mkDerivation {
   pname = "sag";
-  version = "0.6.2";
+  version = "0.7.0";
 
   src = fetchurl sources.${stdenv.hostPlatform.system};
 
