@@ -3,22 +3,22 @@
 let
   sources = {
     "aarch64-darwin" = {
-      url = "https://github.com/steipete/camsnap/releases/download/v0.6.4/camsnap_0.6.4_darwin_arm64.tar.gz";
-      hash = "sha256-OtIDJfACoCqHsTpVV9BIQAjXHtRxJA7MRfqdkbKDKP4=";
+      url = "https://github.com/steipete/camsnap/releases/download/v0.6.5/camsnap_0.6.5_darwin_arm64.tar.gz";
+      hash = "sha256-H2BQ5cVwdoGXBzg4IWS0KuTVk/j4KK+lBQVr9hOsgmU=";
     };
     "x86_64-linux" = {
-      url = "https://github.com/steipete/camsnap/releases/download/v0.6.4/camsnap_0.6.4_linux_amd64.tar.gz";
-      hash = "sha256-o10Qs+DIwSuU/FZSRJ9IeC7z/O4WJcuSmYPPXgpOLqM=";
+      url = "https://github.com/steipete/camsnap/releases/download/v0.6.5/camsnap_0.6.5_linux_amd64.tar.gz";
+      hash = "sha256-sU6hfvS00+S25bjS7BYxX2bSUYMm4uNVIX+6I3CoNHA=";
     };
     "aarch64-linux" = {
-      url = "https://github.com/steipete/camsnap/releases/download/v0.6.4/camsnap_0.6.4_linux_arm64.tar.gz";
-      hash = "sha256-fMh01Ed/NOppfHKsLFTbZEcAMOX1W70eUZ4RrvDr6SU=";
+      url = "https://github.com/steipete/camsnap/releases/download/v0.6.5/camsnap_0.6.5_linux_arm64.tar.gz";
+      hash = "sha256-DojUt5vZvBxOyWg+baNCEqEA0CSJXYuFxnNSgAlACDA=";
     };
   };
 in
 stdenv.mkDerivation {
   pname = "camsnap";
-  version = "0.6.4";
+  version = "0.6.5";
 
   src = fetchurl sources.${stdenv.hostPlatform.system};
 
