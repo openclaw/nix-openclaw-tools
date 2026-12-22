@@ -3,14 +3,14 @@
 let
   sources = {
     "aarch64-darwin" = {
-      url = "https://github.com/steipete/poltergeist/releases/download/v2.1.15/poltergeist-macos-universal-v2.1.15.tar.gz";
-      hash = "sha256-CXIGFtxIul7G0/YhW01LfH6bK738oD8xUFXSuGCw1pI=";
+      url = "https://github.com/steipete/poltergeist/releases/download/v2.2.0/poltergeist-macos-universal-v2.2.0.tar.gz";
+      hash = "sha256-plPEaC7gT0yX8EdxrN+5limJikFMOHqyU90pkSzrakU=";
     };
   };
 in
 stdenv.mkDerivation {
   pname = "poltergeist";
-  version = "2.1.15";
+  version = "2.2.0";
 
   src = fetchurl sources.${stdenv.hostPlatform.system};
 
