@@ -11,6 +11,11 @@ This repo packages OpenClaw-adjacent CLI tools and plugin metadata. It is part o
 
 ## Packaging Rules
 
+- Omit explanatory source comments by default. Use clear names and code to express intent. Test important invariants
+  such as whether a packaged CLI runs with its declared runtime dependencies.
+- When removing comments, preserve documentation, licenses, legal notices, shebangs and machine-readable directives,
+  including compiler, build, lint, type and coverage annotations. Remove blank lines and trailing spaces left by the
+  deleted comments.
 - Packages must be Garnix-cacheable for supported systems. Do not rely on Homebrew, globally installed Node/Python, Xcode state outside Nix, or runtime `npm`/`npx`/`uvx`.
 - Prefer upstream release assets when they exist. Build from source only when release assets do not exist or are not suitable.
 - If a tool is a first-party OpenClaw battery, add/update package, plugin metadata, checks, and auto-update logic together.
