@@ -3,22 +3,22 @@
 let
   sources = {
     "aarch64-darwin" = {
-      url = "https://github.com/openclaw/gogcli/releases/download/v0.51.0/gogcli_0.51.0_darwin_arm64.tar.gz";
-      hash = "sha256-A7GlgGF2+hKwx2lVlGY/gKbRq2Zz7KyYK0cjW7Vpvyk=";
+      url = "https://github.com/openclaw/gogcli/releases/download/v0.52.0/gogcli_0.52.0_darwin_arm64.tar.gz";
+      hash = "sha256-7IqwXX/yu2AUPF/X9FHVmiQ5cNOcy5u+zmSyxK63yNM=";
     };
     "x86_64-linux" = {
-      url = "https://github.com/openclaw/gogcli/releases/download/v0.51.0/gogcli_0.51.0_linux_amd64.tar.gz";
-      hash = "sha256-pM74MqRS2PHIlJlUXaJvdIvPNGYUvgb/Gpk5g2dTU+8=";
+      url = "https://github.com/openclaw/gogcli/releases/download/v0.52.0/gogcli_0.52.0_linux_amd64.tar.gz";
+      hash = "sha256-F9FD77d6HvWC5xtntB8cyoFWYDgPDT6oiSF1ZUsSxQ0=";
     };
     "aarch64-linux" = {
-      url = "https://github.com/openclaw/gogcli/releases/download/v0.51.0/gogcli_0.51.0_linux_arm64.tar.gz";
-      hash = "sha256-dG1fc5UtP9SiXqSwWM3mxDNyMUdlEuO5DcTBOinAp8k=";
+      url = "https://github.com/openclaw/gogcli/releases/download/v0.52.0/gogcli_0.52.0_linux_arm64.tar.gz";
+      hash = "sha256-z+qRUy1lmQwNQc9fidzhlyEOWiMNxPLLzgSi+6Jnmzc=";
     };
   };
 in
 stdenv.mkDerivation {
   pname = "gogcli";
-  version = "0.51.0";
+  version = "0.52.0";
 
   src = fetchurl sources.${stdenv.hostPlatform.system};
 
