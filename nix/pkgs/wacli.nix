@@ -3,22 +3,22 @@
 let
   sources = {
     "aarch64-darwin" = {
-      url = "https://github.com/openclaw/wacli/releases/download/v0.30.2/wacli_0.30.2_darwin_arm64.tar.gz";
-      hash = "sha256-8VcX599btt9Htcd2MJUg2U+2jJSZUIyRC8uDM1mnKps=";
+      url = "https://github.com/openclaw/wacli/releases/download/v0.31.0/wacli_0.31.0_darwin_arm64.tar.gz";
+      hash = "sha256-lCEFd950Y5009GPYStxEsH2bdcRgQ6mB775w0qOaJ14=";
     };
     "x86_64-linux" = {
-      url = "https://github.com/openclaw/wacli/releases/download/v0.30.2/wacli_0.30.2_linux_amd64.tar.gz";
-      hash = "sha256-7SY5G292KelT5gjJJD7/FC+Gw/zgwsVTOvtnNjfLYPM=";
+      url = "https://github.com/openclaw/wacli/releases/download/v0.31.0/wacli_0.31.0_linux_amd64.tar.gz";
+      hash = "sha256-/GzabgnKoRUS7/0SE4jqU5XF1Up0jAeYpNvkcEqDJg0=";
     };
     "aarch64-linux" = {
-      url = "https://github.com/openclaw/wacli/releases/download/v0.30.2/wacli_0.30.2_linux_arm64.tar.gz";
-      hash = "sha256-n5d2C0sXdKTnHyiJNaTKnCc9Pf5FMtMGGp+gCr+i0MY=";
+      url = "https://github.com/openclaw/wacli/releases/download/v0.31.0/wacli_0.31.0_linux_arm64.tar.gz";
+      hash = "sha256-CrEQjbELsywOTi2Sdm5JFLmZWMY0wrqgJ2Ux8arU7CM=";
     };
   };
 in
 stdenv.mkDerivation {
   pname = "wacli";
-  version = "0.30.2";
+  version = "0.31.0";
 
   # Upstream builds ./cmd/wacli with Go 1.27+, CGO_ENABLED=1 and sqlite_fts5.
   src = fetchurl sources.${stdenv.hostPlatform.system};
