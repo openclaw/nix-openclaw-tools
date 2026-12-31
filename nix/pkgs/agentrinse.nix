@@ -3,23 +3,23 @@
 
 let
   pname = "agentrinse";
-  version = "1.6.0";
+  version = "1.8.0";
   # The registry package contains the compiled CLI and skill. The matching
   # Git tag supplies the pnpm lock and workspace settings omitted from npm.
   release = fetchurl {
     url = "https://registry.npmjs.org/agentrinse/-/agentrinse-${version}.tgz";
-    hash = "sha256-IHOtaPryF79ffy6LVuliKYcmkUik10/E+ZM0D+Fj2IY=";
+    hash = "sha256-YIjZ9v9Mu+tpOjWhyziHD2SAk0ui8J9I0Z8BgRyz2Hg=";
   };
   src = fetchurl {
     url = "https://github.com/vincentkoc/agentrinse/archive/refs/tags/v${version}.tar.gz";
-    hash = "sha256-WlUi9qcBw0kMXqyx+WzNliFO5pxgp1TdBviaL35UJ+o=";
+    hash = "sha256-YTD39WxX3/kr5M6s+xhOf97CBktny8e06spbaT2d6Cs=";
   };
   pnpmInstallFlags = [ "--prod" ];
   pnpmDeps = fetchPnpmDeps {
     inherit pname version src pnpmInstallFlags;
     pnpm = pnpm_11;
     fetcherVersion = 4;
-    hash = "sha256-N5u0dIJBSM5cn4JyqRKACR7yQjjPQGqcAfHpDfqixgo=";
+    hash = "sha256-P/D/ubWEwWVflLa0oN8lwdTYWPhkQvSAk/zlKFyeclU=";
   };
   runtimeTools = [ git sqlite lsof ] ++ lib.optional stdenv.hostPlatform.isLinux util-linux;
 in
